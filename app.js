@@ -7,7 +7,9 @@
     count: 0,
     uploading: false,
     studentId: "",
-    startedAt: null
+    startedAt: null,
+    examOpened: false,
+    finished: false
   };
 
   const $ = id => document.getElementById(id);
@@ -15,6 +17,8 @@
   const status = $("status");
   const startBtn = $("startBtn");
   const examBtn = $("examBtn");
+  const finishBtn = $("finishBtn");
+  const finishNotice = $("finishNotice");
   const studentId = $("studentId");
   const countEl = $("count");
   const lastTimeEl = $("lastTime");
@@ -220,6 +224,9 @@
       studentId.disabled = true;
       startBtn.textContent = "Camera Monitoring Active";
       examBtn.disabled = false;
+      finishBtn.classList.add("hidden");
+      finishBtn.disabled = true;
+      finishNotice.classList.add("hidden");
 
       setStatus("● Monitoring active. Taking initial capture…", "ok");
       await captureAndUpload();
@@ -242,7 +249,64 @@
       return;
     }
 
-    setStatus("● Monitoring active. Wayground opened separately. Keep this monitoring page open.", "ok");
+    state.examOpened = true;
+    finishBtn.classList.remove("hidden");
+    finishBtn.disabled = false;
+    finishNotice.classList.remove("hidden");
+
+    setStatus("● Monitoring active. Wayground opened separately. Keep this monitoring page open until you finish the exam.", "ok");
+  });
+
+  finishBtn.addEventListener("click", async () => {
+    if (!state.active || state.finished) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you have finished your Wayground assessment?\n\n" +
+      "This will stop webcam monitoring and end your monitoring session."
+    );
+
+    if (!confirmed) return;
+
+    finishBtn.disabled = true;
+    finishBtn.textContent = "Finishing Exam…";
+    setStatus("Finalizing monitoring session…", "ok");
+
+    try {
+      if (!state.uploading) {
+        await captureAndUpload();
+      }
+
+      state.active = false;
+      state.finished = true;
+      clearTimeout(state.timer);
+      state.timer = null;
+
+      if (state.stream) {
+        state.stream.getTracks().forEach(track => track.stop());
+        state.stream = null;
+      }
+
+      video.srcObject = null;
+      $("cameraDot").classList.add("hidden");
+      examBtn.disabled = true;
+      startBtn.disabled = true;
+      finishBtn.textContent = "✓ Examination Monitoring Completed";
+      finishBtn.classList.remove("hidden");
+      finishBtn.disabled = true;
+      studentId.disabled = true;
+      finishNotice.classList.add("hidden");
+
+      setStatus(
+        "✓ Examination monitoring completed. " + state.count +
+        " capture" + (state.count === 1 ? "" : "s") + " recorded.",
+        "ok"
+      );
+    } catch (error) {
+      console.error(error);
+      finishBtn.disabled = false;
+      finishBtn.textContent = "Finish Exam & Stop Monitoring";
+      setStatus("⚠ The monitoring session could not be finalized. Please try again.", "warn");
+    }
   });
 
   viewCapturesBtn.addEventListener("click", loadCaptures);
@@ -251,7 +315,7 @@
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (!state.active) return;
+    if (!state.active || state.finished) return;
     if (document.hidden) {
       setStatus("⚠ Monitoring page is hidden/backgrounded. Your browser may pause background activity. Return here if needed.", "warn");
     } else {
