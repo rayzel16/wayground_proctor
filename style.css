@@ -67,3 +67,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1}.gallery{grid-template-columns:repeat(2,1fr)}
   .footer-inner{display:block}.creator{text-align:left;margin-top:14px}
 }
+.finish-btn{background:#6b1d2a!important;border:1px solid #8f2438}
+.finish-btn:hover:not(:disabled){background:#4f1520!important}
+.finish-notice{margin-top:16px;background:#ecfdf3;border:1px solid #a7e3c0;border-left:4px solid var(--green);padding:13px;border-radius:8px;color:#166534;font-size:13px;line-height:1.5}
