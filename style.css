@@ -16,8 +16,7 @@ body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:
 .topbar{height:7px;background:linear-gradient(90deg,var(--maroon) 0 72%,var(--gold) 72% 86%,var(--green) 86% 100%)}
 .site-header{background:#fff;border-bottom:1px solid #e8e8e5;padding:18px max(20px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:14px}
-.evsu-mark{width:58px;height:58px;border:3px solid var(--maroon);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--maroon);font-weight:900;font-size:18px;line-height:1}
-.evsu-mark span{font-size:9px;color:var(--gold);margin-top:4px;letter-spacing:1px}
+.evsu-logo{width:64px;height:64px;object-fit:contain;display:block}
 .university-name{font-weight:900;color:var(--maroon);font-size:15px;letter-spacing:.5px}
 .university-subtitle{font-size:12px;color:var(--muted);margin-top:4px}
 .wrap{max-width:780px;margin:30px auto;padding:0 18px}
@@ -63,7 +62,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .site-footer strong{display:block;color:#f5d66f}.site-footer span{display:block;color:#eadde1;font-size:12px;margin-top:4px}.creator{text-align:right;font-size:12px;color:#eadde1}.creator strong{display:inline;color:#fff}
 .footer-line{max-width:1040px;margin:18px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;color:#eadde1;text-align:center}
 @media(max-width:600px){
-  .site-header{padding:14px}.university-name{font-size:12px}.university-subtitle{font-size:10px}.evsu-mark{width:48px;height:48px;font-size:15px}
+  .site-header{padding:14px}.university-name{font-size:12px}.university-subtitle{font-size:10px}.evsu-logo{width:50px;height:50px}
   .wrap{margin:18px auto;padding:0 12px}.hero{padding:23px 20px}.card{padding:22px 20px}.section-heading{display:block}.secure-badge{display:inline-block;margin-top:10px}
   .stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1}.gallery{grid-template-columns:repeat(2,1fr)}
   .footer-inner{display:block}.creator{text-align:left;margin-top:14px}
