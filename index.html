@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="header">
+      <div>
+        <h1>Exam Monitoring</h1>
+        <p class="muted"><strong>Cybersecurity and MySQL Assessment</strong></p>
+      </div>
+      <span id="device" class="pill">Checking device...</span>
+    </div>
+
+    <p class="muted">
+      This exam uses webcam snapshots for monitoring. Camera access is required
+      before the Wayground assessment can be opened.
+    </p>
+
+    <div class="video-wrap">
+      <video id="video" autoplay muted playsinline></video>
+      <div id="cameraDot" class="camera-dot hidden">● CAMERA</div>
+    </div>
+
+    <div id="status" class="status">Monitoring is not active.</div>
+
+    <div class="field">
+      <label for="studentId">Student ID / Name</label>
+      <input id="studentId" type="text" maxlength="80" placeholder="Enter your student ID or name">
+    </div>
+
+    <button id="startBtn">Enable Camera Monitoring</button>
+    <button id="examBtn" disabled>Open Wayground Exam</button>
+
+    <div id="stats" class="stats hidden">
+      <div><span>Captures</span><strong id="count">0</strong></div>
+      <div><span>Last capture</span><strong id="lastTime">—</strong></div>
+      <div><span>Upload</span><strong id="uploadStatus">Waiting</strong></div>
+    </div>
+
+    <div id="latest" class="latest hidden">
+      <img id="thumb" alt="Latest monitoring capture">
+      <div>
+        <strong>Latest capture</strong>
+        <p id="captureInfo" class="small">—</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Important:</strong> Keep this monitoring page open during the exam.
+      Wayground provides the main quiz and anti-cheating controls. This page adds
+      random webcam snapshots.
+    </div>
+  </div>
+
+  <div class="card view-card">
+    <div class="header">
+      <div>
+        <h2>View My Captures</h2>
+        <p class="muted">Enter your Student ID to view the captures associated with this exam.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lookupStudentId">Student ID / Name</label>
+      <input id="lookupStudentId" type="text" maxlength="80" placeholder="Enter your student ID or name">
+    </div>
+
+    <button id="viewCapturesBtn">View My Captures</button>
+    <div id="galleryStatus" class="status">No captures loaded.</div>
+    <div id="gallery" class="gallery"></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
