@@ -3,50 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exam Monitoring</title>
+<meta name="theme-color" content="#7a0019">
+<title>EVSU Exam Monitoring Portal</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <div class="header">
-      <div>
-        <h1>Exam Monitoring</h1>
-        <p class="muted"><strong>Cybersecurity and MySQL Assessment</strong></p>
-      </div>
-      <span id="device" class="pill">Checking device...</span>
-    </div>
+<div class="topbar"></div>
 
+<header class="site-header">
+  <div class="brand">
+    <div class="evsu-mark" aria-label="EVSU">EVSU<span>1907</span></div>
+    <div>
+      <div class="university-name">EASTERN VISAYAS STATE UNIVERSITY</div>
+      <div class="university-subtitle">Academic Examination Monitoring Portal</div>
+    </div>
+  </div>
+  <span id="device" class="pill">Checking device...</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">ONLINE ASSESSMENT</div>
+    <h1>Exam Monitoring</h1>
+    <p class="course"><strong>Cybersecurity and MySQL Assessment</strong></p>
     <p class="muted">
-      This exam uses webcam snapshots for monitoring. Camera access is required
-      before the Wayground assessment can be opened.
+      This portal provides webcam-based verification snapshots during the examination.
+      Camera access is required before the Wayground assessment can be opened.
     </p>
+  </section>
+
+  <section class="card">
+    <div class="section-heading">
+      <div>
+        <span class="section-number">01</span>
+        <h2>Start Examination Monitoring</h2>
+      </div>
+      <span class="secure-badge">● MONITORING SYSTEM</span>
+    </div>
 
     <div class="video-wrap">
       <video id="video" autoplay muted playsinline></video>
-      <div id="cameraDot" class="camera-dot hidden">● CAMERA</div>
+      <div id="cameraDot" class="camera-dot hidden">● CAMERA ACTIVE</div>
+      <div class="video-label">WEBCAM PREVIEW</div>
     </div>
 
     <div id="status" class="status">Monitoring is not active.</div>
 
     <div class="field">
       <label for="studentId">Student ID / Name</label>
-      <input id="studentId" type="text" maxlength="80" placeholder="Enter your student ID or name">
+      <input id="studentId" type="text" maxlength="80" placeholder="Enter your student ID or name" autocomplete="off">
     </div>
 
-    <button id="startBtn">Enable Camera Monitoring</button>
-    <button id="examBtn" disabled>Open Wayground Exam</button>
+    <div class="actions">
+      <button id="startBtn">Enable Camera Monitoring</button>
+      <button id="examBtn" disabled>Open Wayground Exam</button>
+    </div>
 
     <div id="stats" class="stats hidden">
-      <div><span>Captures</span><strong id="count">0</strong></div>
-      <div><span>Last capture</span><strong id="lastTime">—</strong></div>
-      <div><span>Upload</span><strong id="uploadStatus">Waiting</strong></div>
+      <div><span>CAPTURES</span><strong id="count">0</strong></div>
+      <div><span>LAST CAPTURE</span><strong id="lastTime">—</strong></div>
+      <div><span>UPLOAD</span><strong id="uploadStatus">Waiting</strong></div>
     </div>
 
     <div id="latest" class="latest hidden">
       <img id="thumb" alt="Latest monitoring capture">
       <div>
-        <strong>Latest capture</strong>
+        <strong>Latest verification capture</strong>
         <p id="captureInfo" class="small">—</p>
       </div>
     </div>
@@ -54,28 +76,44 @@
     <div class="notice">
       <strong>Important:</strong> Keep this monitoring page open during the exam.
       Wayground provides the main quiz and anti-cheating controls. This page adds
-      random webcam snapshots.
+      random webcam snapshots for examination verification.
     </div>
-  </div>
+  </section>
 
-  <div class="card view-card">
-    <div class="header">
+  <section class="card view-card">
+    <div class="section-heading">
       <div>
+        <span class="section-number">02</span>
         <h2>View My Captures</h2>
-        <p class="muted">Enter your Student ID to view the captures associated with this exam.</p>
       </div>
     </div>
 
+    <p class="muted">Enter your Student ID to view the captures associated with this examination.</p>
+
     <div class="field">
       <label for="lookupStudentId">Student ID / Name</label>
-      <input id="lookupStudentId" type="text" maxlength="80" placeholder="Enter your student ID or name">
+      <input id="lookupStudentId" type="text" maxlength="80" placeholder="Enter your student ID or name" autocomplete="off">
     </div>
 
     <button id="viewCapturesBtn">View My Captures</button>
     <div id="galleryStatus" class="status">No captures loaded.</div>
     <div id="gallery" class="gallery"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>Eastern Visayas State University</strong>
+      <span>Academic Examination Monitoring Portal</span>
+    </div>
+    <div class="creator">
+      Developed by <strong>Sedrick Razeal R. Arcenal</strong>
+    </div>
   </div>
-</div>
+  <div class="footer-line">For academic examination use • Building globally competitive professionals</div>
+</footer>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
