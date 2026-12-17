@@ -8,7 +8,7 @@ window.PROCTOR_CONFIG = {
   cloudName: "dbvcvxbwt",
   uploadPreset: "final_exam_proctor",
 
-  waygroundUrl: "https://wayground.com/join?gc=26130971",
+  waygroundUrl: "https://wayground.com/join?gc=36698907",
 
   // Random capture interval: 30–90 seconds.
   minCaptureMs: 30000,
